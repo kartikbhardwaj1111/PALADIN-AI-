@@ -10,7 +10,7 @@
 
 > **Tagline:** An autonomous, multi-modal enterprise intelligence guardian that queries, analyzes, and visualizes unstructured documents (PDF, DOCX) and structured databases (CSV, SQLite) simultaneously using natural language.
 
-### 🌐 [**→ Try the Live Demo: enterprise-ai-analyst.onrender.com**](https://enterprise-ai-analyst.onrender.com)
+### 🌐 [**→ Try the Live Demo: enterprise-ai-analyst.onrender.com**](https://paladin-ai.onrender.com/)
 
 ⚠️ Note: The free tier instance spins down after 15 minutes of inactivity. First request may take 30–60 seconds to wake up.
 
