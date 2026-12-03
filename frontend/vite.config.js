@@ -7,7 +7,9 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
+        // 127.0.0.1, not localhost: uvicorn listens on IPv4 by default and
+        // "localhost" can resolve to IPv6 (::1) first, giving ECONNREFUSED.
+        target: 'http://127.0.0.1:8000',
         changeOrigin: true,
       }
     }

@@ -67,6 +67,16 @@ async def create_tables():
     db_models.Base.metadata.create_all(bind=engine)
     print("[Startup] ✅ Database tables created/verified.")
 
+# Registered before the catch-all frontend mount below, otherwise the mount at "/"
+# shadows it and /health returns 404 (breaking Render / Docker health checks).
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy",
+        "env": settings.ENV,
+        "llm_provider": settings.LLM_PROVIDER
+    }
+
 # Check if front-end production build folder exists and serve it
 import os
 from fastapi.staticfiles import StaticFiles
@@ -109,14 +119,6 @@ else:
             "status": "online",
             "docs_url": "/docs"
         }
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "env": settings.ENV,
-        "llm_provider": settings.LLM_PROVIDER
-    }
 
 if __name__ == "__main__":
     import uvicorn

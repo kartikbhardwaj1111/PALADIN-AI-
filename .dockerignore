@@ -1,0 +1,13 @@
+# Keep the Docker build context small and platform-clean: host node_modules and
+# virtualenvs contain macOS binaries that must not be copied into the Linux image.
+**/node_modules
+frontend/dist
+backend/venv
+**/__pycache__
+**/*.pyc
+data/
+.git
+
+# Never send secrets into the build context
+**/.env
+**/*.env

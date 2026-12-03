@@ -277,6 +277,7 @@ async def merge_node(state: AgentState) -> Dict[str, Any]:
 3. **Beautiful Lists & Spacing**: Use clean bullet points. Indent nested details properly. Ensure there is clear spacing between sections so the output is easily readable.
 4. **Citations as Source Pills**: Cite your sources inline using the exact source file name in brackets, e.g., `[John_Resume.pdf]` or `[12Th Marksheet.pdf]`. Place these naturally at the end of sections or items.
 5. **Strict Grounding**: Only state facts supported by the provided context. Do not hallucinate or guess.
+6. **No Chart Code**: Never output charts as code (no mermaid, ASCII art, or plotting code). The UI renders interactive charts automatically from the data; just present the numbers (e.g. in a table).
 
 ## MATHEMATICAL CALCULATIONS
 
@@ -335,8 +336,13 @@ Here is the context data:
         ])
         response_text = response.content
     except Exception as e:
-        print(f"[Merge Node] LLM call failed: {e}")
-        response_text = "Failed to synthesize a response due to an LLM service error."
+        import traceback
+        print(f"[Merge Node] LLM call failed ({settings.LLM_PROVIDER}): {type(e).__name__}: {e}")
+        traceback.print_exc()
+        response_text = (
+            "Failed to synthesize a response due to an LLM service error "
+            f"({type(e).__name__}). Check the server logs for details."
+        )
         
     elapsed = time.time() - start_time
     log_session_event(

@@ -1,4 +1,5 @@
 import React, { useContext, useState, useRef, useEffect } from 'react';
+import axios from 'axios';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
@@ -160,16 +161,9 @@ const ChatWindow = () => {
           const formData = new FormData();
           formData.append('file', audioBlob, 'audio.webm');
 
-          const response = await fetch('/api/transcribe', {
-            method: 'POST',
-            body: formData
-          });
-
-          if (!response.ok) {
-            throw new Error('Transcription failed.');
-          }
-
-          const data = await response.json();
+          // axios (not fetch) so the global interceptor adds the X-CSRF-Token
+          // header; without it the backend's CSRF check rejects the upload (403).
+          const { data } = await axios.post('/api/transcribe', formData);
           if (data.text) {
             setInput(data.text);
           }

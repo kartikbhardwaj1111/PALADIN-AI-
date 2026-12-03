@@ -19,7 +19,11 @@ services:
       - "8000:8000"
     environment:
       # LLM Configuration — override with real keys or use mock mode
-      - LLM_PROVIDER=${LLM_PROVIDER:-gemini}
+      - LLM_PROVIDER=${LLM_PROVIDER:-groq}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - EMBEDDING_PROVIDER=${EMBEDDING_PROVIDER:-cohere}
+      - GROQ_API_KEY=${GROQ_API_KEY:-mock_groq_api_key}
+      - HF_API_KEY=${HF_API_KEY:-}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY:-mock_google_api_key}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-mock_openai_api_key}
       - COHERE_API_KEY=${COHERE_API_KEY:-mock_cohere_api_key}

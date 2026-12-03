@@ -186,6 +186,15 @@ class SQLGuardian:
         except Exception as e:
             return {"valid": False, "error": f"Failed to parse SQL AST: {str(e)}"}
 
+# Default chat model per provider (override with the LLM_MODEL env var).
+# Groq removed llama-3.3-70b-versatile (API now returns 404 model_not_found),
+# and Google retired gemini-1.5-flash.
+DEFAULT_LLM_MODELS = {
+    "openai": "gpt-4o-mini",
+    "groq": "openai/gpt-oss-120b",
+    "gemini": "gemini-2.5-flash",
+}
+
 def get_llm():
     """
     Instantiate provider-agnostic ChatModel from LangChain, with an offline mock fallback for development.
@@ -240,23 +249,27 @@ def get_llm():
                 
         return FakeAnalystLLM()
 
+    model_override = (settings.LLM_MODEL or "").strip() or None
+
     if provider == "openai":
         return ChatOpenAI(
             api_key=openai_key,
-            model="gpt-4o-mini",
+            model=model_override or DEFAULT_LLM_MODELS["openai"],
             temperature=0.0
         )
     elif provider == "groq":
         return ChatOpenAI(
             api_key=groq_key,
             base_url="https://api.groq.com/openai/v1",
-            model="llama-3.3-70b-versatile",
-            temperature=0.0
+            model=model_override or DEFAULT_LLM_MODELS["groq"],
+            temperature=0.0,
+            # Groq free tier has a low tokens-per-minute cap; retry 429s (honours Retry-After).
+            max_retries=3
         )
     else:
         return ChatGoogleGenerativeAI(
             google_api_key=google_key,
-            model="gemini-1.5-flash",
+            model=model_override or DEFAULT_LLM_MODELS["gemini"],
             temperature=0.0
         )
 

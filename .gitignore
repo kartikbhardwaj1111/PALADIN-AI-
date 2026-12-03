@@ -25,6 +25,7 @@ ENV/
 # Environment variables (contains API keys — never commit)
 .env
 backend/.env
+*.env
 
 # Data directories (auto-created, large binary files)
 data/documents/
